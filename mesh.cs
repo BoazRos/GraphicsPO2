@@ -85,6 +85,33 @@ namespace Template
             GL.VertexAttribPointer(shader.in_vertexNormalObject, 3, VertexAttribPointerType.Float, true, 32, 2 * 4);
             GL.VertexAttribPointer(shader.in_vertexPositionObject, 3, VertexAttribPointerType.Float, false, 32, 5 * 4);
 
+
+            //Ambient lighting
+            Vector3 ambient = new Vector3(0.2f);
+            GL.Uniform3(shader.uniform_ambientLight, ref ambient);
+
+            //Light Points
+            Vector3[] lightPos = {
+                new Vector3(4f, 4f, 0f),
+                new Vector3(-2f, 4f, 3.4f),
+                new Vector3(-2f, 4f, -3.4f),
+            };
+            Vector3[] lightCol = {
+                new Vector3(50f, 0f, 0f),
+                new Vector3(0f, 50f, 0f),
+                new Vector3(0f, 0f, 50f) 
+            };
+
+            GL.Uniform1(shader.uniform_numLights, lightPos.Length);
+
+            for (int i = 0; i < lightPos.Length; i++)
+            {
+                GL.Uniform3(shader.uniform_lightPosWorld + i, ref lightPos[i]);
+                GL.Uniform3(shader.uniform_lightColor + i, ref lightCol[i]);
+            }
+            
+
+
             // bind triangle index data and render
             if (triangles != null && triangles.Count > 0)
             {

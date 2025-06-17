@@ -14,6 +14,12 @@ namespace Template
         public int uniform_objectToScreen;
         public int uniform_objectToWorld;
 
+        public int uniform_ambientLight;
+
+        public int uniform_lightPosWorld;
+        public int uniform_lightColor;
+        public int uniform_numLights;
+
         // constructor
         public Shader(string vertexShader, string fragmentShader)
         {
@@ -32,6 +38,12 @@ namespace Template
             in_vertexUV = GL.GetAttribLocation(programID, "vertexUV");
             uniform_objectToScreen = GL.GetUniformLocation(programID, "objectToScreen");
             uniform_objectToWorld = GL.GetUniformLocation(programID, "objectToWorld");
+
+            uniform_ambientLight = GL.GetUniformLocation(programID, "ambientLight");
+
+            uniform_lightPosWorld = GL.GetUniformLocation(programID, "lightPositionWorld[0]");
+            uniform_lightColor = GL.GetUniformLocation(programID, "lightColor[0]");
+            uniform_numLights = GL.GetUniformLocation(programID, "numLights");
         }
 
         // loading shaders
