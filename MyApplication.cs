@@ -49,46 +49,54 @@ namespace Template
         // tick for OpenGL rendering code
         public void RenderGL()
         {
-            // measure frame duration
-            float frameDuration = timer.ElapsedMilliseconds;
-            timer.Reset();
-            timer.Start();
+            bool assignment = true;
+            if (assignment) {
+                float angle90degrees = MathF.PI / 2;
+                Matrix4 _worldToCamera = Matrix4.CreateTranslation(new Vector3(-10, -14.5f, 0)) * Matrix4.CreateFromAxisAngle(new Vector3(1, 0, 0), angle90degrees);
+                Matrix4 _cameraToScreen = Matrix4.CreatePerspectiveFieldOfView(MathHelper.DegreesToRadians(60.0f), (float)screen.width / screen.height, .1f, 1000);
+                SceneGraph sceneGraph = new SceneGraph();
+                sceneGraph.worldToCamera = _worldToCamera;
+                sceneGraph.cameraToScreen = _cameraToScreen;
 
-            // prepare matrix for vertex shader
-            float angle90degrees = MathF.PI / 2;
-            Matrix4 teapotObjectToWorld = Matrix4.CreateScale(0.5f) * Matrix4.CreateFromAxisAngle(new Vector3(0, 1, 0), a);
-            Matrix4 floorObjectToWorld = Matrix4.CreateScale(4.0f) * Matrix4.CreateFromAxisAngle(new Vector3(0, 1, 0), a);
-            Matrix4 worldToCamera = Matrix4.CreateTranslation(new Vector3(0, -14.5f, 0)) * Matrix4.CreateFromAxisAngle(new Vector3(1, 0, 0), angle90degrees);
-            Matrix4 cameraToScreen = Matrix4.CreatePerspectiveFieldOfView(MathHelper.DegreesToRadians(60.0f), (float)screen.width/screen.height, .1f, 1000);
+                sceneGraph.Render(sceneGraph.world, Matrix4.Identity);
+            } else {
+                // measure frame duration
+                float frameDuration = timer.ElapsedMilliseconds;
+                timer.Reset();
+                timer.Start();
 
-            // update rotation
-            a += 0.001f * frameDuration;
-            if (a > 2 * MathF.PI) a -= 2 * MathF.PI;
+                // prepare matrix for vertex shader
+                float angle90degrees = MathF.PI / 2;
+                Matrix4 teapotObjectToWorld = Matrix4.CreateScale(0.5f) * Matrix4.CreateFromAxisAngle(new Vector3(0, 1, 0), a);
+                Matrix4 floorObjectToWorld = Matrix4.CreateScale(4.0f) * Matrix4.CreateFromAxisAngle(new Vector3(0, 1, 0), a);
+                Matrix4 worldToCamera = Matrix4.CreateTranslation(new Vector3(0, -14.5f, 0)) * Matrix4.CreateFromAxisAngle(new Vector3(1, 0, 0), angle90degrees);
+                Matrix4 cameraToScreen = Matrix4.CreatePerspectiveFieldOfView(MathHelper.DegreesToRadians(60.0f), (float)screen.width / screen.height, .1f, 1000);
 
-            if (useRenderTarget && target != null && quad != null)
-            {
-                // enable render target
-                target.Bind();
+                // update rotation
+                a += 0.001f * frameDuration;
+                if (a > 2 * MathF.PI) a -= 2 * MathF.PI;
 
-                // render scene to render target
-                if (shader != null && wood != null)
-                {
-                    teapot?.Render(shader, teapotObjectToWorld * worldToCamera * cameraToScreen, teapotObjectToWorld, wood);
-                    floor?.Render(shader, floorObjectToWorld * worldToCamera * cameraToScreen, floorObjectToWorld, wood);
-                }
+                if (useRenderTarget && target != null && quad != null) {
+                    // enable render target
+                    target.Bind();
 
-                // render quad
-                target.Unbind();
-                if (postproc != null)
-                    quad.Render(postproc, target.GetTextureID());
-            }
-            else
-            {
-                // render scene directly to the screen
-                if (shader != null && wood != null)
-                {
-                    teapot?.Render(shader, teapotObjectToWorld * worldToCamera * cameraToScreen, teapotObjectToWorld, wood);
-                    floor?.Render(shader, floorObjectToWorld * worldToCamera * cameraToScreen, floorObjectToWorld, wood);
+                    // render scene to render target
+                    if (shader != null && wood != null) {
+                        teapot?.Render(shader, teapotObjectToWorld * worldToCamera * cameraToScreen, teapotObjectToWorld, wood);
+                        floor?.Render(shader, floorObjectToWorld * worldToCamera * cameraToScreen, floorObjectToWorld, wood);
+                    }
+
+
+                    // render quad
+                    target.Unbind();
+                    if (postproc != null)
+                        quad.Render(postproc, target.GetTextureID());
+                } else {
+                    // render scene directly to the screen
+                    if (shader != null && wood != null) {
+                        teapot?.Render(shader, teapotObjectToWorld * worldToCamera * cameraToScreen, teapotObjectToWorld, wood);
+                        floor?.Render(shader, floorObjectToWorld * worldToCamera * cameraToScreen, floorObjectToWorld, wood);
+                    }
                 }
             }
         }
