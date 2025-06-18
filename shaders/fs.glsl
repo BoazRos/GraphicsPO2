@@ -9,7 +9,7 @@ uniform sampler2D diffuseTexture;	// texture sampler
 
 uniform vec3 ambientLight;          //ambient light
 
-const int maxLights = 4;
+const int maxLights = 32;
 uniform int numLights;
 uniform vec3 lightPositionWorld[maxLights];    //light position in world
 uniform vec3 lightColor[maxLights];            //light color

@@ -1,4 +1,5 @@
 ﻿using System.Runtime.InteropServices;
+using INFOGR2025TemplateP2;
 using OpenTK.Graphics.OpenGL;
 using OpenTK.Mathematics;
 
@@ -91,23 +92,20 @@ namespace Template
             GL.Uniform3(shader.uniform_ambientLight, ref ambient);
 
             //Light Points
-            Vector3[] lightPos = {
-                new Vector3(4f, 4f, 0f),
-                new Vector3(-2f, 4f, 3.4f),
-                new Vector3(-2f, 4f, -3.4f),
-            };
-            Vector3[] lightCol = {
-                new Vector3(50f, 0f, 0f),
-                new Vector3(0f, 50f, 0f),
-                new Vector3(0f, 0f, 50f) 
-            };
-
-            GL.Uniform1(shader.uniform_numLights, lightPos.Length);
-
-            for (int i = 0; i < lightPos.Length; i++)
+            Light[] lights =
             {
-                GL.Uniform3(shader.uniform_lightPosWorld + i, ref lightPos[i]);
-                GL.Uniform3(shader.uniform_lightColor + i, ref lightCol[i]);
+                new Light(new Vector3(4f, 4f, 0f), new Vector3(50f, 0f, 0f)),
+                new Light(new Vector3(-2f, 4f, 3.4f), new Vector3(0f, 50f, 0f)),
+                new Light(new Vector3(-2f, 4f, -3.4f), new Vector3(0f, 0f, 50f)),
+                new Light(new Vector3(0f, 10f, 0f), new Vector3(100f)),
+            };
+
+            GL.Uniform1(shader.uniform_numLights, lights.Length);
+
+            for (int i = 0; i < lights.Length; i++)
+            {
+                GL.Uniform3(shader.uniform_lightPosWorld + i, ref lights[i].location);
+                GL.Uniform3(shader.uniform_lightColor + i, ref lights[i].lightColor);
             }
             
 
