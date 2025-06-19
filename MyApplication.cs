@@ -49,7 +49,7 @@ namespace Template
         // tick for OpenGL rendering code
         public void RenderGL()
         {            
-            bool assignment = true;
+            bool assignment = false;
             if (assignment) {
                 float angle90degrees = MathF.PI / 2;
                 //Matrix4 _worldToCamera = Matrix4.CreateTranslation(new Vector3(-10, -14.5f, 0)) * Matrix4.CreateFromAxisAngle(new Vector3(1, 0, 0), angle90degrees);
@@ -67,7 +67,8 @@ namespace Template
                 float angle90degrees = MathF.PI / 2;
                 Matrix4 teapotObjectToWorld = Matrix4.CreateScale(0.5f) * Matrix4.CreateFromAxisAngle(new Vector3(0, 1, 0), a);
                 Matrix4 floorObjectToWorld = Matrix4.CreateScale(4.0f) * Matrix4.CreateFromAxisAngle(new Vector3(0, 1, 0), a);
-                Matrix4 worldToCamera = Matrix4.CreateTranslation(new Vector3(0, -14.5f, 0)) * Matrix4.CreateFromAxisAngle(new Vector3(1, 0, 0), angle90degrees);
+                //Matrix4 worldToCamera = Matrix4.CreateTranslation(new Vector3(0, -14.5f, 0)) * Matrix4.CreateFromAxisAngle(new Vector3(1, 0, 0), angle90degrees);
+                Matrix4 worldToCamera = Camera.GetWorldToCamera();
                 Matrix4 cameraToScreen = Matrix4.CreatePerspectiveFieldOfView(MathHelper.DegreesToRadians(60.0f), (float)screen.width / screen.height, .1f, 1000);
 
                 // update rotation
