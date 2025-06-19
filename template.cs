@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.Runtime.InteropServices;
+using Assimp;
 using OpenTK.Graphics.OpenGL;
 using OpenTK.Mathematics;
 using OpenTK.Windowing.Common;
@@ -36,6 +37,8 @@ namespace Template
 
         ScreenQuad? quad;
         Shader? screenShader;
+
+        public bool mouseDown = false;
 
         public OpenTKApp()
             : base(GameWindowSettings.Default, new NativeWindowSettings()
@@ -139,7 +142,95 @@ namespace Template
             // called once per frame; app logic
             var keyboard = KeyboardState;
             if (keyboard[Keys.Escape]) terminated = true;
+            CameraMovement(keyboard, (float) e.Time);
         }
+        public void CameraMovement(KeyboardState keyboard, float deltaTime) {
+            //Keyboard
+            float movementSpeed = 20f;
+            Vector3 movementVector = Vector3.Zero;
+
+            //Handels camera movement
+            if (keyboard[Keys.W]) movementVector -= Camera.forwardDirection;
+            if (keyboard[Keys.A]) movementVector -= Camera.rightDirection;
+            if (keyboard[Keys.S]) movementVector += Camera.forwardDirection;
+            if (keyboard[Keys.D]) movementVector += Camera.rightDirection;
+            if (keyboard[Keys.Space]) movementVector += Camera.upDirection;
+            if (keyboard[Keys.LeftShift]) movementVector -= Camera.upDirection;
+
+                Camera.position += movementVector * deltaTime * movementSpeed;
+        }
+
+        public void CameraRotation(float deltaX, float deltaY) {
+            /*float sensitivity = 0.1f;
+
+            float horizontal = deltaX * sensitivity;
+            float vertical = deltaY * sensitivity;
+
+            vertical = MathHelper.Clamp(vertical, -89f, 89f);
+
+            Quaternion qHorizontal = Quaternion.FromAxisAngle(Vector3.UnitY, MathHelper.DegreesToRadians(horizontal));
+            Quaternion qVertical = Quaternion.FromAxisAngle(Vector3.UnitX, MathHelper.DegreesToRadians(vertical));
+
+            Camera.orientation = qHorizontal * Camera.orientation * qVertical;
+            Camera.orientation.Normalize();*/
+
+            //UpdateDirectionVectors();
+
+            float sensitivity = 0.005f;
+
+            float horizontal = deltaX * sensitivity;
+            float vertical = deltaY * sensitivity;
+            
+            System.Numerics.Vector3 upDir = new(Camera.upDirection.X, Camera.upDirection.Y, Camera.upDirection.Z);
+            System.Numerics.Vector3 forwardDir = new(Camera.forwardDirection.X, Camera.forwardDirection.Y, Camera.upDirection.Z);
+            System.Numerics.Vector3 rightDir = new(Camera.rightDirection.X, Camera.rightDirection.Y, Camera.rightDirection.Z);
+            
+            System.Numerics.Quaternion horizontalRotation = System.Numerics.Quaternion.CreateFromAxisAngle(upDir, horizontal);
+            System.Numerics.Quaternion verticalRotation = System.Numerics.Quaternion.CreateFromAxisAngle(rightDir, vertical);
+
+            OpenTK.Mathematics.Quaternion horizontalRot = new(horizontalRotation.X, horizontalRotation.Y, horizontalRotation.Z, horizontalRotation.W);
+            OpenTK.Mathematics.Quaternion verticalRot = new(verticalRotation.X, verticalRotation.Y, verticalRotation.Z, verticalRotation.W);
+
+            OpenTK.Mathematics.Quaternion orientation = OpenTK.Mathematics.Quaternion.Normalize(horizontalRot * verticalRot);
+            //recreate three camera vectors
+
+            Camera.forwardDirection = Vector3.Transform(Camera.forwardDirection, orientation);
+            Camera.upDirection = Vector3.Transform(Camera.upDirection, orientation);
+            Camera.rightDirection = Vector3.Cross(Camera.upDirection, Camera.forwardDirection);
+
+           /* float sensitivity = 0.005f;
+
+            Quaternion horizontalRotation = Quaternion.CreateFromAxisAngle(camera.upDirection, horizontal);
+            Quaternion verticalRotation = Quaternion.CreateFromAxisAngle(camera.rightDirection, vertical);
+
+            Quaternion orientation = Quaternion.Normalize(horizontalRotation * verticalRotation);
+
+            //recreate three camera vectors
+            camera.forwardDirection = Vector3.Transform(camera.forwardDirection, orientation);
+            camera.upDirection = Vector3.Transform(camera.upDirection, orientation);
+            camera.rightDirection = Vector3.Cross(camera.upDirection, camera.forwardDirection);*/
+
+        }
+
+        protected override void OnMouseMove(MouseMoveEventArgs e) {
+            base.OnMouseMove(e);
+
+            if (mouseDown) {
+                CameraRotation(e.DeltaX, e.DeltaY);
+            }
+        }
+
+        protected override void OnMouseDown(MouseButtonEventArgs e) {
+            base.OnMouseDown(e);
+
+            mouseDown = true;
+        }
+        protected override void OnMouseUp(MouseButtonEventArgs e) {
+            base.OnMouseDown(e);
+
+            mouseDown = false;
+        }
+
         protected override void OnRenderFrame(FrameEventArgs e)
         {
             base.OnRenderFrame(e);
@@ -170,7 +261,7 @@ namespace Template
                     GL.LoadIdentity();
                     GL.MatrixMode(MatrixMode.Projection);
                     GL.LoadIdentity();
-                    GL.Begin(PrimitiveType.Quads);
+                    GL.Begin(OpenTK.Graphics.OpenGL.PrimitiveType.Quads);
                     GL.TexCoord2(0.0f, 1.0f); GL.Vertex2(-1.0f, -1.0f);
                     GL.TexCoord2(1.0f, 1.0f); GL.Vertex2(1.0f, -1.0f);
                     GL.TexCoord2(1.0f, 0.0f); GL.Vertex2(1.0f, 1.0f);

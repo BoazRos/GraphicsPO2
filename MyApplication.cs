@@ -48,17 +48,15 @@ namespace Template
 
         // tick for OpenGL rendering code
         public void RenderGL()
-        {
+        {            
             bool assignment = true;
             if (assignment) {
                 float angle90degrees = MathF.PI / 2;
-                Matrix4 _worldToCamera = Matrix4.CreateTranslation(new Vector3(-10, -14.5f, 0)) * Matrix4.CreateFromAxisAngle(new Vector3(1, 0, 0), angle90degrees);
+                //Matrix4 _worldToCamera = Matrix4.CreateTranslation(new Vector3(-10, -14.5f, 0)) * Matrix4.CreateFromAxisAngle(new Vector3(1, 0, 0), angle90degrees);
                 Matrix4 _cameraToScreen = Matrix4.CreatePerspectiveFieldOfView(MathHelper.DegreesToRadians(60.0f), (float)screen.width / screen.height, .1f, 1000);
-                SceneGraph sceneGraph = new SceneGraph();
-                sceneGraph.worldToCamera = _worldToCamera;
-                sceneGraph.cameraToScreen = _cameraToScreen;
-
+                SceneGraph sceneGraph = new SceneGraph(_cameraToScreen);
                 sceneGraph.Render(sceneGraph.world, Matrix4.Identity);
+
             } else {
                 // measure frame duration
                 float frameDuration = timer.ElapsedMilliseconds;

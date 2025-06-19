@@ -13,7 +13,9 @@ public class SceneGraph {
     public Matrix4 worldToCamera;
     public Matrix4 cameraToScreen;
 
-    public SceneGraph() {
+    public SceneGraph(Matrix4 cameraToScreen) {
+        this.cameraToScreen = cameraToScreen;
+        
         Template.Mesh cMesh = new Template.Mesh("../../../assets/cubes.obj");
         meshes.Add(cMesh);    
         Node cube = new Node(); 
@@ -32,7 +34,6 @@ public class SceneGraph {
         textures.Add("wood", new Texture("../../../assets/wood.jpg"));
         shaders.Add("basic", new Shader("../../../shaders/vs.glsl", "../../../shaders/fs.glsl"));
         shaders.Add("red", new Shader("../../../shaders/vs.glsl", "../../../shaders/testfs.glsl"));
-
     }
 
     public void Render(Node node, Matrix4 parentToWorld) {
@@ -54,7 +55,7 @@ public class SceneGraph {
         int rotation = 0;
         Matrix4 objectToParent = Matrix4.CreateScale(scale) * Matrix4.CreateFromAxisAngle(new Vector3(0, 1, 0), rotation) * up;
         Matrix4 objectToWorld = objectToParent * parentToWorld;
-        Matrix4 objectToCamera = objectToWorld * worldToCamera;
+        Matrix4 objectToCamera = objectToWorld * Camera.GetWorldToCamera();
         Matrix4 objectToScreen = objectToCamera * cameraToScreen;
 
         foreach (int meshIndex in node.MeshIndices) {
