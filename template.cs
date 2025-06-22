@@ -150,68 +150,39 @@ namespace Template
             Vector3 movementVector = Vector3.Zero;
 
             //Handels camera movement
-            if (keyboard[Keys.W]) movementVector -= Camera.forwardDirection;
-            if (keyboard[Keys.A]) movementVector -= Camera.rightDirection;
-            if (keyboard[Keys.S]) movementVector += Camera.forwardDirection;
-            if (keyboard[Keys.D]) movementVector += Camera.rightDirection;
-            if (keyboard[Keys.Space]) movementVector += Camera.upDirection;
-            if (keyboard[Keys.LeftShift]) movementVector -= Camera.upDirection;
+            if (keyboard[Keys.W]) movementVector  -= Camera.upDirection;
+            if (keyboard[Keys.A]) movementVector += Camera.rightDirection;
+            if (keyboard[Keys.S]) movementVector += Camera.upDirection;
+            if (keyboard[Keys.D]) movementVector -= Camera.rightDirection;
+            if (keyboard[Keys.Space]) movementVector -= Camera.lookAtDirection;
+            if (keyboard[Keys.LeftShift]) movementVector += Camera.lookAtDirection;
 
-                Camera.position += movementVector * deltaTime * movementSpeed;
+            Camera.position += movementVector * deltaTime * movementSpeed;
         }
 
         public void CameraRotation(float deltaX, float deltaY) {
-            /*float sensitivity = 0.1f;
+
+            float sensitivity = 0.5f;
 
             float horizontal = deltaX * sensitivity;
             float vertical = deltaY * sensitivity;
+            vertical = Math.Clamp(vertical, -89f, 89f);
 
-            vertical = MathHelper.Clamp(vertical, -89f, 89f);
+            float horizontalRad = MathHelper.DegreesToRadians(horizontal);
+            float verticalRad = MathHelper.DegreesToRadians(vertical);
 
-            Quaternion qHorizontal = Quaternion.FromAxisAngle(Vector3.UnitY, MathHelper.DegreesToRadians(horizontal));
-            Quaternion qVertical = Quaternion.FromAxisAngle(Vector3.UnitX, MathHelper.DegreesToRadians(vertical));
+            Matrix4 verticalRot = Matrix4.CreateFromAxisAngle(Vector3.UnitX, verticalRad);
+            Matrix4 horizontalRot = Matrix4.CreateFromAxisAngle(Vector3.UnitY, horizontalRad);
+            Matrix4 rotation = verticalRot * horizontalRot;
+        
+            Camera.lookAtDirection = Vector3.TransformVector(Camera.lookAtDirection, rotation).Normalized();
+            Camera.upDirection = Vector3.TransformVector(Camera.upDirection, rotation).Normalized();
+            Camera.rightDirection = Vector3.Cross(Camera.lookAtDirection, Camera.upDirection).Normalized();
 
-            Camera.orientation = qHorizontal * Camera.orientation * qVertical;
-            Camera.orientation.Normalize();*/
-
-            //UpdateDirectionVectors();
-
-            float sensitivity = 0.005f;
-
-            float horizontal = deltaX * sensitivity;
-            float vertical = deltaY * sensitivity;
-            
-            System.Numerics.Vector3 upDir = new(Camera.upDirection.X, Camera.upDirection.Y, Camera.upDirection.Z);
-            System.Numerics.Vector3 forwardDir = new(Camera.forwardDirection.X, Camera.forwardDirection.Y, Camera.upDirection.Z);
-            System.Numerics.Vector3 rightDir = new(Camera.rightDirection.X, Camera.rightDirection.Y, Camera.rightDirection.Z);
-            
-            System.Numerics.Quaternion horizontalRotation = System.Numerics.Quaternion.CreateFromAxisAngle(upDir, horizontal);
-            System.Numerics.Quaternion verticalRotation = System.Numerics.Quaternion.CreateFromAxisAngle(rightDir, vertical);
-
-            OpenTK.Mathematics.Quaternion horizontalRot = new(horizontalRotation.X, horizontalRotation.Y, horizontalRotation.Z, horizontalRotation.W);
-            OpenTK.Mathematics.Quaternion verticalRot = new(verticalRotation.X, verticalRotation.Y, verticalRotation.Z, verticalRotation.W);
-
-            OpenTK.Mathematics.Quaternion orientation = OpenTK.Mathematics.Quaternion.Normalize(horizontalRot * verticalRot);
-            //recreate three camera vectors
-
-            Camera.forwardDirection = Vector3.Transform(Camera.forwardDirection, orientation);
-            Camera.upDirection = Vector3.Transform(Camera.upDirection, orientation);
-            Camera.rightDirection = Vector3.Cross(Camera.upDirection, Camera.forwardDirection);
-
-           /* float sensitivity = 0.005f;
-
-            Quaternion horizontalRotation = Quaternion.CreateFromAxisAngle(camera.upDirection, horizontal);
-            Quaternion verticalRotation = Quaternion.CreateFromAxisAngle(camera.rightDirection, vertical);
-
-            Quaternion orientation = Quaternion.Normalize(horizontalRotation * verticalRotation);
-
-            //recreate three camera vectors
-            camera.forwardDirection = Vector3.Transform(camera.forwardDirection, orientation);
-            camera.upDirection = Vector3.Transform(camera.upDirection, orientation);
-            camera.rightDirection = Vector3.Cross(camera.upDirection, camera.forwardDirection);*/
-
+            Camera.horizontalAngle += horizontal;
+            Camera.verticalAngle += vertical;
         }
-
+         
         protected override void OnMouseMove(MouseMoveEventArgs e) {
             base.OnMouseMove(e);
 

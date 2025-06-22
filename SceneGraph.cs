@@ -12,7 +12,7 @@ public class SceneGraph {
 
     public Matrix4 worldToCamera;
     public Matrix4 cameraToScreen;
-
+    
     public SceneGraph(Matrix4 cameraToScreen) {
         this.cameraToScreen = cameraToScreen;
         
