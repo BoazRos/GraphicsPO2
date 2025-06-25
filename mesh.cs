@@ -95,21 +95,27 @@ namespace Template
             //Light Points
             Light[] lights =
             {
-                new Light(new Vector3(4f, 4f, 0f), new Vector3(50f, 0f, 0f)),
-                new Light(new Vector3(-2f, 4f, 3.4f), new Vector3(0f, 50f, 0f)),
-                new Light(new Vector3(-2f, 4f, -3.4f), new Vector3(0f, 0f, 50f)),
-                new Light(new Vector3(0f, 10f, 0f), new Vector3(100f)),
+                //new Light(new Vector3(4f, 4f, 0f), new Vector3(50f, 0f, 0f)),
+                //new Light(new Vector3(-2f, 4f, 3.4f), new Vector3(0f, 50f, 0f)),
+                //new Light(new Vector3(-2f, 4f, -3.4f), new Vector3(0f, 0f, 50f)),
+                //new Light(new Vector3(0f, 10f, 0f), new Vector3(100f)),
+                //new Light(new Vector3(10f, 10f, 0f), new Vector3(1000f)),
+                new Light(new Vector3(10f, 10f, 0f), new Vector3(0f, 100f, 200f)),
             };
 
             GL.Uniform1(shader.uniform_numLights, lights.Length);
+
+            float specularPower = 20;
+            float specularMultiplier = 5;
+            GL.Uniform3(shader.uniform_camPos, Camera.position);
+            GL.Uniform1(shader.uniform_specularPower, specularPower);
+            GL.Uniform1(shader.uniform_specularMultiplier, specularMultiplier);
 
             for (int i = 0; i < lights.Length; i++)
             {
                 GL.Uniform3(shader.uniform_lightPosWorld + i, ref lights[i].location);
                 GL.Uniform3(shader.uniform_lightColor + i, ref lights[i].lightColor);
             }
-            
-
 
             // bind triangle index data and render
             if (triangles != null && triangles.Count > 0)
