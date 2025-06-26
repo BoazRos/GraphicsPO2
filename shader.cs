@@ -20,6 +20,11 @@ namespace Template
         public int uniform_lightColor;
         public int uniform_numLights;
 
+        public int uniform_camPos;
+        public int uniform_specularPower;
+        public int uniform_specularMultiplier;
+
+
         // constructor
         public Shader(string vertexShader, string fragmentShader)
         {
@@ -44,6 +49,10 @@ namespace Template
             uniform_lightPosWorld = GL.GetUniformLocation(programID, "lightPositionWorld[0]");
             uniform_lightColor = GL.GetUniformLocation(programID, "lightColor[0]");
             uniform_numLights = GL.GetUniformLocation(programID, "numLights");
+
+            uniform_camPos = GL.GetUniformLocation(programID, "camPos");
+            uniform_specularPower = GL.GetUniformLocation(programID, "specularPower");
+            uniform_specularMultiplier = GL.GetUniformLocation(programID, "specularMultiplier");
         }
 
         // loading shaders

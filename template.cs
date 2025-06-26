@@ -150,12 +150,12 @@ namespace Template
             Vector3 movementVector = Vector3.Zero;
 
             //Handels camera movement
-            if (keyboard[Keys.W]) movementVector -= Camera.upDirection;
-            if (keyboard[Keys.A]) movementVector -= Camera.rightDirection;
-            if (keyboard[Keys.S]) movementVector += Camera.upDirection;
-            if (keyboard[Keys.D]) movementVector += Camera.rightDirection;
-            if (keyboard[Keys.Space]) movementVector -= Camera.lookAtDirection;
-            if (keyboard[Keys.LeftShift]) movementVector += Camera.lookAtDirection;
+            if (keyboard[Keys.W]) movementVector  += Camera.lookAtDirection;
+            if (keyboard[Keys.A]) movementVector += Camera.rightDirection;
+            if (keyboard[Keys.S]) movementVector -= Camera.lookAtDirection;
+            if (keyboard[Keys.D]) movementVector -= Camera.rightDirection;
+            if (keyboard[Keys.Space]) movementVector += Camera.upDirection;
+            if (keyboard[Keys.LeftShift]) movementVector -= Camera.upDirection;
 
             Camera.position += movementVector * deltaTime * movementSpeed;
         }
@@ -164,23 +164,30 @@ namespace Template
 
             float sensitivity = 0.5f;
 
-            float horizontal = deltaX * sensitivity;
-            float vertical = deltaY * sensitivity;
-            vertical = Math.Clamp(vertical, -89f, 89f);
+            Camera.horizontalAngle += deltaX * sensitivity;
+            Camera.verticalAngle -= deltaY * sensitivity;
+            Camera.verticalAngle = Math.Clamp(Camera.verticalAngle, -89.9f, 89.9f);
 
-            float horizontalRad = MathHelper.DegreesToRadians(horizontal);
-            float verticalRad = MathHelper.DegreesToRadians(vertical);
+            float horizontalRad = MathHelper.DegreesToRadians(Camera.horizontalAngle);
+            float verticalRad = MathHelper.DegreesToRadians(Camera.verticalAngle);
 
-            Matrix4 verticalRot = Matrix4.CreateFromAxisAngle(Vector3.UnitX, verticalRad);
-            Matrix4 horizontalRot = Matrix4.CreateFromAxisAngle(Vector3.UnitY, horizontalRad);
-            Matrix4 rotation = verticalRot * horizontalRot;
+            //Matrix4 horizontalRot = Matrix4.CreateFromAxisAngle(Camera.upDirection, horizontalRad);
+            //Matrix4 verticalRot = Matrix4.CreateFromAxisAngle(Camera.rightDirection, verticalRad);
+
+            Vector3 forward;
+            forward.X = MathF.Cos(verticalRad) * MathF.Sin(horizontalRad);
+            forward.Y = -MathF.Cos(verticalRad) * MathF.Cos(horizontalRad); 
+            forward.Z = MathF.Sin(verticalRad);
+
+            Camera.lookAtDirection = forward.Normalized();
+
+            Vector3 worldUp = Vector3.UnitZ;
+
+            //Matrix4 rotation = verticalRot * horizontalRot;
         
-            Camera.lookAtDirection = Vector3.TransformVector(Camera.lookAtDirection, rotation).Normalized();
-            Camera.upDirection = Vector3.TransformVector(Camera.upDirection, rotation).Normalized();
-            Camera.rightDirection = Vector3.Cross(Camera.lookAtDirection, Camera.upDirection).Normalized();
-
-            Camera.horizontalAngle += horizontal;
-            Camera.verticalAngle += vertical;
+            //Camera.lookAtDirection = Vector3.TransformVector(new Vector3(0, -1, 0), rotation).Normalized();
+            Camera.rightDirection = Vector3.Cross(worldUp, Camera.lookAtDirection).Normalized();
+            Camera.upDirection = Vector3.Cross(Camera.lookAtDirection, Camera.rightDirection);
         }
          
         protected override void OnMouseMove(MouseMoveEventArgs e) {

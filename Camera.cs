@@ -13,8 +13,8 @@ public static class Camera {
 
     public static Quaternion orientation = Quaternion.Identity;
     public static Vector3 w {
-        get{ 
-            return -lookAtDirection / lookAtDirection.Length;
+        get{
+            return (-lookAtDirection / lookAtDirection.Length);
         }
     } 
     public static Vector3 u {
@@ -27,8 +27,9 @@ public static class Camera {
             return Vector3.Cross(w, u);
         }
     }
-
     public static Matrix4 GetWorldToCamera() {
+
+        return Matrix4.LookAt(position, position + lookAtDirection, upDirection);
 
         float horizontalAngleRad = MathHelper.DegreesToRadians(horizontalAngle);
         Matrix4 R1 = Matrix4.CreateFromAxisAngle(lookAtDirection, horizontalAngleRad);
