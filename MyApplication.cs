@@ -49,7 +49,7 @@ namespace Template
         // tick for OpenGL rendering code
         public void RenderGL()
         {            
-            bool assignment = false;
+            bool assignment = true;
             if (assignment) {
                 float angle90degrees = MathF.PI / 2;
                 //Matrix4 _worldToCamera = Matrix4.CreateTranslation(new Vector3(-10, -14.5f, 0)) * Matrix4.CreateFromAxisAngle(new Vector3(1, 0, 0), angle90degrees);
@@ -84,7 +84,6 @@ namespace Template
                         teapot?.Render(shader, teapotObjectToWorld * worldToCamera * cameraToScreen, teapotObjectToWorld, wood);
                         floor?.Render(shader, floorObjectToWorld * worldToCamera * cameraToScreen, floorObjectToWorld, wood);
                     }
-
 
                     // render quad
                     target.Unbind();

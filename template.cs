@@ -150,10 +150,10 @@ namespace Template
             Vector3 movementVector = Vector3.Zero;
 
             //Handels camera movement
-            if (keyboard[Keys.W]) movementVector  -= Camera.upDirection;
-            if (keyboard[Keys.A]) movementVector += Camera.rightDirection;
+            if (keyboard[Keys.W]) movementVector -= Camera.upDirection;
+            if (keyboard[Keys.A]) movementVector -= Camera.rightDirection;
             if (keyboard[Keys.S]) movementVector += Camera.upDirection;
-            if (keyboard[Keys.D]) movementVector -= Camera.rightDirection;
+            if (keyboard[Keys.D]) movementVector += Camera.rightDirection;
             if (keyboard[Keys.Space]) movementVector -= Camera.lookAtDirection;
             if (keyboard[Keys.LeftShift]) movementVector += Camera.lookAtDirection;
 

@@ -17,23 +17,32 @@ public class SceneGraph {
         this.cameraToScreen = cameraToScreen;
         
         Template.Mesh cMesh = new Template.Mesh("../../../assets/cubes.obj");
-        meshes.Add(cMesh);    
+        Template.Mesh headMesh = new Template.Mesh("../../../assets/head.obj");
+        headMesh.localTransform *= Matrix4.CreateTranslation(new Vector3(0, 5, 0)) * Matrix4.CreateScale(5, 5, 5);
+        meshes.Add(cMesh); 
+        meshes.Add(headMesh);
+
         Node cube = new Node(); 
         cube.MeshIndices.Add(0);
         cube.Name = "c1";
-
+        
         Node cube2 = new Node();
         cube2.MeshIndices.Add(0);
         cube2.Name = "c2";
+
+        Node head = new Node();
+        head.MeshIndices.Add(1);
+        head.Name = "head";
 
         cube.Children.Add(cube2);
 
         world.Name = "world";
         world.Children.Add(cube);
+        world.Children.Add(head);
 
         textures.Add("wood", new Texture("../../../assets/wood.jpg"));
         shaders.Add("basic", new Shader("../../../shaders/vs.glsl", "../../../shaders/fs.glsl"));
-        shaders.Add("red", new Shader("../../../shaders/vs.glsl", "../../../shaders/testfs.glsl"));
+        //shaders.Add("red", new Shader("../../../shaders/vs.glsl", "../../../shaders/testfs.glsl"));
     }
 
     public void Render(Node node, Matrix4 parentToWorld) {
@@ -42,25 +51,19 @@ public class SceneGraph {
             Render(child, parentToWorld * AssToOpen(node.Transform));
         }
 
-        float scale = 2f;
         Shader shader = shaders["basic"];
-        Matrix4 up = Matrix4.Identity;
 
-        if (!node.HasChildren) {
-            scale = 1f;
-            shader = shaders["red"];
-            up = Matrix4.CreateTranslation(0f, 5f, 0f);
+        if(node.MeshIndices.Count > 0 ) {
+            Matrix4 objectToParent = meshes[node.MeshIndices[0]].localTransform;
+            Matrix4 objectToWorld = objectToParent * parentToWorld;
+            Matrix4 objectToCamera = objectToWorld * Camera.GetWorldToCamera();
+            Matrix4 objectToScreen = objectToCamera * cameraToScreen;
+            
+            foreach (int meshIndex in node.MeshIndices) {
+                meshes[meshIndex].Render(shader, objectToScreen, objectToWorld, textures["wood"]);
+            }
         }
 
-        int rotation = 0;
-        Matrix4 objectToParent = Matrix4.CreateScale(scale) * Matrix4.CreateFromAxisAngle(new Vector3(0, 1, 0), rotation) * up;
-        Matrix4 objectToWorld = objectToParent * parentToWorld;
-        Matrix4 objectToCamera = objectToWorld * Camera.GetWorldToCamera();
-        Matrix4 objectToScreen = objectToCamera * cameraToScreen;
-
-        foreach (int meshIndex in node.MeshIndices) {
-            meshes[meshIndex].Render(shader, objectToScreen, objectToWorld,textures["wood"]);
-        }
     }
 
     public static Matrix4 AssToOpen(Matrix4x4 m) {

@@ -17,7 +17,7 @@ namespace Template
         int vertexBufferId;                     // vertex buffer object (VBO) for vertex data
         int triangleBufferId;                   // element buffer object (EBO) for triangle vertex indices
         int quadBufferId;                       // element buffer object (EBO) for quad vertex indices (not in Modern OpenGL)
-        Matrix4 localTransform; 
+        public Matrix4 localTransform = Matrix4.Identity; 
 
         // constructor
         public Mesh(string filename)
@@ -109,8 +109,6 @@ namespace Template
                 GL.Uniform3(shader.uniform_lightColor + i, ref lights[i].lightColor);
             }
             
-
-
             // bind triangle index data and render
             if (triangles != null && triangles.Count > 0)
             {

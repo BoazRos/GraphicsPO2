@@ -38,7 +38,7 @@ public static class Camera {
 
         Matrix4 T = Matrix4.CreateTranslation(-position);
 
-        Matrix4 M = T * (R1 * R2);
+        Matrix4 M = T * (R2 * R1);
         return M;
     }
 }
