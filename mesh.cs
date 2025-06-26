@@ -19,6 +19,9 @@ namespace Template
         int quadBufferId;                       // element buffer object (EBO) for quad vertex indices (not in Modern OpenGL)
         public Matrix4 localTransform = Matrix4.Identity; 
 
+        public static int counter = 0;
+        public static List<Light> lightList = new List<Light>();
+
         // constructor
         public Mesh(string filename)
         {
@@ -92,30 +95,72 @@ namespace Template
             Vector3 ambient = new Vector3(0.2f);
             GL.Uniform3(shader.uniform_ambientLight, ref ambient);
 
+            Random r = new Random();
+            int rangeX = 200;
+            int rangeY = 50;
+            int halfRange = rangeX / 2;
+            int lightIntensity = 150;
+
             //Light Points
-            Light[] lights =
+            if (counter % 100 == 0)
             {
-                //new Light(new Vector3(4f, 4f, 0f), new Vector3(50f, 0f, 0f)),
-                //new Light(new Vector3(-2f, 4f, 3.4f), new Vector3(0f, 50f, 0f)),
-                //new Light(new Vector3(-2f, 4f, -3.4f), new Vector3(0f, 0f, 50f)),
-                //new Light(new Vector3(0f, 10f, 0f), new Vector3(100f)),
-                //new Light(new Vector3(10f, 10f, 0f), new Vector3(1000f)),
-                new Light(new Vector3(0f, 20f, 0f), new Vector3(100f, 100f, 100f)),
-            };
+                lightList = new List<Light>();
+                lightList = new List<Light>
+                {
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), 0f, 0f)),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), 0f, 0f)),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), 0f, 0f)),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), 0f, 0f)),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), 0f, 0f)),
 
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(0f, r.Next(lightIntensity), 0f)),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(0f, r.Next(lightIntensity), 0f)),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(0f, r.Next(lightIntensity), 0f)),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(0f, r.Next(lightIntensity), 0f)),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(0f, r.Next(lightIntensity), 0f)),
+
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(0f, 0f, r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(0f, 0f, r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(0f, 0f, r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(0f, 0f, r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(0f, 0f, r.Next(lightIntensity))),
+
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+                    new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+                    //new Light(new Vector3(4f, 4f, 0f), new Vector3(50f, 0f, 0f)),
+                    //new Light(new Vector3(-2f, 4f, 3.4f), new Vector3(0f, 50f, 0f)),
+                    //new Light(new Vector3(-2f, 4f, -3.4f), new Vector3(0f, 0f, 50f)),
+                    //new Light(new Vector3(0f, 10f, 0f), new Vector3(100f)),
+                };
+            }
+            counter++;
+            
+            Light[] lights = lightList.ToArray();
             GL.Uniform1(shader.uniform_numLights, lights.Length);
-
+            for (int i = 0; i < lights.Length; i++)
+            {
+                GL.Uniform3(shader.uniform_lightPosWorld + i, ref lights[i].location);
+                GL.Uniform3(shader.uniform_lightColor + i, ref lights[i].lightColor);
+            }
             float specularPower = 20;
             float specularMultiplier = 5;
             GL.Uniform3(shader.uniform_camPos, Camera.position);
             GL.Uniform1(shader.uniform_specularPower, specularPower);
             GL.Uniform1(shader.uniform_specularMultiplier, specularMultiplier);
 
-            for (int i = 0; i < lights.Length; i++)
-            {
-                GL.Uniform3(shader.uniform_lightPosWorld + i, ref lights[i].location);
-                GL.Uniform3(shader.uniform_lightColor + i, ref lights[i].lightColor);
-            }
             // bind triangle index data and render
             if (triangles != null && triangles.Count > 0)
             {
