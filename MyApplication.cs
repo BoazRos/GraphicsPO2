@@ -72,7 +72,7 @@ namespace Template
                 Matrix4 cameraToScreen = Matrix4.CreatePerspectiveFieldOfView(MathHelper.DegreesToRadians(60.0f), (float)screen.width / screen.height, .1f, 1000);
 
                 // update rotation
-                a += 0.001f * frameDuration;
+                a += 0.000f * frameDuration;
                 if (a > 2 * MathF.PI) a -= 2 * MathF.PI;
 
                 if (useRenderTarget && target != null && quad != null) {

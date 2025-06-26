@@ -162,7 +162,7 @@ namespace Template
 
         public void CameraRotation(float deltaX, float deltaY) {
 
-            float sensitivity = 0.5f;
+            float sensitivity = 1f;
 
             Camera.horizontalAngle += deltaX * sensitivity;
             Camera.verticalAngle -= deltaY * sensitivity;

@@ -28,18 +28,6 @@ public static class Camera {
         }
     }
     public static Matrix4 GetWorldToCamera() {
-
         return Matrix4.LookAt(position, position + lookAtDirection, upDirection);
-
-        float horizontalAngleRad = MathHelper.DegreesToRadians(horizontalAngle);
-        Matrix4 R1 = Matrix4.CreateFromAxisAngle(lookAtDirection, horizontalAngleRad);
-
-        float verticalAngleRad = MathHelper.DegreesToRadians(verticalAngle);
-        Matrix4 R2 = Matrix4.CreateFromAxisAngle(rightDirection, verticalAngleRad);
-
-        Matrix4 T = Matrix4.CreateTranslation(-position);
-
-        Matrix4 M = T * (R2 * R1);
-        return M;
     }
 }
