@@ -1,6 +1,6 @@
-﻿using System.Globalization;
+﻿using System;
+using System.Globalization;
 using System.Runtime.InteropServices;
-using Assimp;
 using OpenTK.Graphics.OpenGL;
 using OpenTK.Mathematics;
 using OpenTK.Windowing.Common;
@@ -143,70 +143,78 @@ namespace Template
             var keyboard = KeyboardState;
             if (keyboard[Keys.Escape]) terminated = true;
             CameraMovement(keyboard, (float) e.Time);
+            CameraRotationKeyboard(keyboard, (float) e.Time);
         }
+
         public void CameraMovement(KeyboardState keyboard, float deltaTime) {
-            //Keyboard
-            float movementSpeed = 20f;
-            Vector3 movementVector = Vector3.Zero;
+            if (keyboard.IsAnyKeyDown)
+            {
+                //Keyboard
+                float movementSpeed = 20f;
+                Vector3 movementVector = Vector3.Zero;
 
-            //Handels camera movement
-            if (keyboard[Keys.W]) movementVector  += Camera.lookAtDirection;
-            if (keyboard[Keys.A]) movementVector += Camera.rightDirection;
-            if (keyboard[Keys.S]) movementVector -= Camera.lookAtDirection;
-            if (keyboard[Keys.D]) movementVector -= Camera.rightDirection;
-            if (keyboard[Keys.Space]) movementVector += Camera.upDirection;
-            if (keyboard[Keys.LeftShift]) movementVector -= Camera.upDirection;
+                //Handels camera movement
+                if (keyboard[Keys.W]) movementVector += Camera.lookAtDirection;
+                if (keyboard[Keys.A]) movementVector += Camera.rightDirection;
+                if (keyboard[Keys.S]) movementVector -= Camera.lookAtDirection;
+                if (keyboard[Keys.D]) movementVector -= Camera.rightDirection;
+                if (keyboard[Keys.Space]) movementVector += Camera.upDirection;
+                if (keyboard[Keys.LeftShift]) movementVector -= Camera.upDirection;
 
-            Camera.position += movementVector * deltaTime * movementSpeed;
-        }
-
-        public void CameraRotation(float deltaX, float deltaY) {
-
-            float sensitivity = 0.5f;
-
-            Camera.horizontalAngle += deltaX * sensitivity;
-            Camera.verticalAngle -= deltaY * sensitivity;
-            Camera.verticalAngle = Math.Clamp(Camera.verticalAngle, -89.9f, 89.9f);
-
-            float horizontalRad = MathHelper.DegreesToRadians(Camera.horizontalAngle);
-            float verticalRad = MathHelper.DegreesToRadians(Camera.verticalAngle);
-
-            //Matrix4 horizontalRot = Matrix4.CreateFromAxisAngle(Camera.upDirection, horizontalRad);
-            //Matrix4 verticalRot = Matrix4.CreateFromAxisAngle(Camera.rightDirection, verticalRad);
-
-            Vector3 forward;
-            forward.X = MathF.Cos(verticalRad) * MathF.Sin(horizontalRad);
-            forward.Y = -MathF.Cos(verticalRad) * MathF.Cos(horizontalRad); 
-            forward.Z = MathF.Sin(verticalRad);
-
-            Camera.lookAtDirection = forward.Normalized();
-
-            Vector3 worldUp = Vector3.UnitZ;
-
-            //Matrix4 rotation = verticalRot * horizontalRot;
-        
-            //Camera.lookAtDirection = Vector3.TransformVector(new Vector3(0, -1, 0), rotation).Normalized();
-            Camera.rightDirection = Vector3.Cross(worldUp, Camera.lookAtDirection).Normalized();
-            Camera.upDirection = Vector3.Cross(Camera.lookAtDirection, Camera.rightDirection);
-        }
-         
-        protected override void OnMouseMove(MouseMoveEventArgs e) {
-            base.OnMouseMove(e);
-
-            if (mouseDown) {
-                CameraRotation(e.DeltaX, e.DeltaY);
+                Camera.position += movementVector * deltaTime * movementSpeed;
             }
         }
 
-        protected override void OnMouseDown(MouseButtonEventArgs e) {
-            base.OnMouseDown(e);
+        public static int rotationSensitivityDegrees = 50;
+        public void CameraRotationKeyboard(KeyboardState keyboard, float deltaTime)
+        {
+            if (keyboard.IsAnyKeyDown && (keyboard[Keys.Up] || keyboard[Keys.Down] || keyboard[Keys.Right] || keyboard[Keys.Left] || keyboard[Keys.Q] || keyboard[Keys.E] || keyboard[Keys.R]))
+            {
+                if (keyboard[Keys.R]) 
+                { 
+                    Camera.upDirection = new Vector3(0, 1, 0);
+                    Camera.rightDirection = Vector3.Cross(Camera.upDirection, Camera.lookAtDirection).Normalized();
+                    Camera.upDirection = Vector3.Cross(Camera.lookAtDirection, Camera.rightDirection).Normalized();
+                }
 
-            mouseDown = true;
-        }
-        protected override void OnMouseUp(MouseButtonEventArgs e) {
-            base.OnMouseDown(e);
+                float rotationSpeed = MathHelper.DegreesToRadians(rotationSensitivityDegrees) * deltaTime;
 
-            mouseDown = false;
+                Vector3 localRight = Camera.rightDirection;
+                Vector3 localUp = Camera.upDirection;
+                Vector3 localForward = Camera.lookAtDirection;
+
+                Quaternion rotation = Quaternion.Identity;
+                //Handels camera movement
+                if (keyboard[Keys.Up]) rotation *= Quaternion.FromAxisAngle(localRight, -rotationSpeed);
+                if (keyboard[Keys.Down]) rotation *= Quaternion.FromAxisAngle(localRight, rotationSpeed);
+                if (keyboard[Keys.Right]) rotation *= Quaternion.FromAxisAngle(localUp, -rotationSpeed);
+                if (keyboard[Keys.Left]) rotation *= Quaternion.FromAxisAngle(localUp, rotationSpeed);
+
+                if (rotation != Quaternion.Identity)
+                {
+                    localForward = Vector3.Transform(localForward, rotation).Normalized();
+                    localUp = Vector3.Transform(localUp, rotation).Normalized();
+                }
+                if (keyboard[Keys.Q] || keyboard[Keys.E])
+                { 
+                    if (keyboard[Keys.Q]) rotation *= Quaternion.FromAxisAngle(localForward, -rotationSpeed);
+                    if (keyboard[Keys.E]) rotation *= Quaternion.FromAxisAngle(localForward, rotationSpeed);
+                    localUp = Vector3.Transform(localUp, rotation).Normalized();
+                }
+
+                Camera.lookAtDirection = localForward;
+
+                Vector3 newRight = Vector3.Cross(localUp, localForward).Normalized();
+                Vector3 newUp = Vector3.Cross(localForward, newRight).Normalized();
+
+                Camera.upDirection = newUp;
+                Camera.rightDirection = newRight;
+
+                rotationSensitivityDegrees += 5;
+            } else
+            {
+                rotationSensitivityDegrees = 0;
+            }
         }
 
         protected override void OnRenderFrame(FrameEventArgs e)
