@@ -100,7 +100,7 @@ namespace Template
                 //new Light(new Vector3(-2f, 4f, -3.4f), new Vector3(0f, 0f, 50f)),
                 //new Light(new Vector3(0f, 10f, 0f), new Vector3(100f)),
                 //new Light(new Vector3(10f, 10f, 0f), new Vector3(1000f)),
-                new Light(new Vector3(10f, 10f, 0f), new Vector3(0f, 100f, 200f)),
+                new Light(new Vector3(0f, 20f, 0f), new Vector3(100f, 100f, 100f)),
             };
 
             GL.Uniform1(shader.uniform_numLights, lights.Length);
