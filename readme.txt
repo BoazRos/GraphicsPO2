@@ -6,13 +6,20 @@ Tick the boxes below for the implemented features. Add a brief note only if nece
 
 Formalities:
 [X] This readme.txt
-[] Cleaned (no obj/bin folders)
+[X] Cleaned (no obj/bin folders)
 [X] Demonstration scene(s) with all implemented features
 [ ] (Optional) Screenshots: make it clear which feature is demonstrated in which screenshot
 
 Minimum requirements implemented:
 [X] Camera: position and orientation controls
-Controls: WASD for movement and arrow keys for rotation
+Controls for camera:
+WASD for moving in the forward and right directions.
+Shift/Space for moving in the up direction.
+Left/Right arrows for panning the camera.
+Up/Down arrows for tilting the camera.
+Q/E for rolling the camera.
+R to reset the camera roll.
+
 [X] Model matrix: for each mesh, stored as part of the scene graph
 [X] Scene graph data structure: tree hierarchy, no limitation on breadth or depth or size
 You can see this demonstrated at all the spheres. 
@@ -23,6 +30,8 @@ They are all identical in object space, but because they are all parent of the p
 
 Bonus features implemented:
 [X] Multiple point lights: at least 4, uniform variables to change position and color at runtime
+See Disco mode:
+[X] Disco mode? Ofcourse. Toggle the Boolean "disco" in mesh.cs
 [ ] Spot lights: position, center direction, opening angle, color
 [ ] Environment mapping: cube or sphere mapping, used in background and/or reflections
 [ ] Frustum culling: in C# code, using scene graph node bounds, may be conservative
@@ -34,14 +43,9 @@ Bonus features implemented:
 [ ] HDR glow: HDR render target, blur in HDR, tone-mapping
 [ ] Depth of field: blur size based on distance from camera, some artifacts allowed
 [ ] Ambient occlusion: darker in tight corners, implemented as screen-space post process
-[x] Disco mode? Ofcourse. Toggle the Boolean "disco" in mesh.cs
 
 Notes:
-Controls for camera:
-WASD for moving in the forward and right directions.
-Shift/Space for moving in the up direction.
-Left/Right arrows for panning the camera.
-Up/Down arrows for tilting the camera.
-Q/E for rolling the camera.
-R to reset the camera roll.
+
+Bronnen:
+De slides van graphics
 
