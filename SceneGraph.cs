@@ -102,7 +102,6 @@ public class SceneGraph {
                 meshes[meshIndex].Render(shader, objectToScreen, objectToWorld, textures[texture]);
             }
         }
-
     }
 
     public static Matrix4 AssToOpen(Matrix4x4 m) {
