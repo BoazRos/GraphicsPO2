@@ -59,7 +59,7 @@ public class SceneGraph {
         Node tijdelijk = new Node();
         Node father = new Node();
         //Add sphere line
-        for(int i = 1; i < 10; i++) {
+        for(int i = 1; i < 8; i++) {
             Node nextSphere = createNode(1, "nextSphere" + i);
             Matrix4 localTransform = negateTranslationScaling(Matrix4.CreateScale(2), Matrix4.CreateTranslation(new Vector3(1, 1, 1)));
             nextSphere.Transform = OpenToAss(localTransform);
