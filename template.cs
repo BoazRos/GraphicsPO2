@@ -146,11 +146,13 @@ namespace Template
             CameraRotationKeyboard(keyboard, (float) e.Time);
         }
 
+        public static float movementSpeed = 20f;
         public void CameraMovement(KeyboardState keyboard, float deltaTime) {
-            if (keyboard.IsAnyKeyDown)
+            
+            if (keyboard.IsAnyKeyDown && (keyboard[Keys.W] || keyboard[Keys.A] || keyboard[Keys.S] || keyboard[Keys.D] || keyboard[Keys.Space] || keyboard[Keys.LeftShift]))
             {
                 //Keyboard
-                float movementSpeed = 20f;
+                
                 Vector3 movementVector = Vector3.Zero;
 
                 //Handels camera movement
@@ -162,6 +164,10 @@ namespace Template
                 if (keyboard[Keys.LeftShift]) movementVector -= Camera.upDirection;
 
                 Camera.position += movementVector * deltaTime * movementSpeed;
+                movementSpeed += 2f;
+            } else
+            {
+                movementSpeed = 20f;
             }
         }
 
