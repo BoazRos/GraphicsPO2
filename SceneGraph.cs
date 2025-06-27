@@ -15,9 +15,12 @@ public class SceneGraph {
     public Matrix4 cameraToScreen;
 
     public SceneGraph(Matrix4 cameraToScreen) {
-        
-        Matrix4x4 a = OpenToAss(Matrix4.CreateTranslation(1, 2, 3));
-        
+
+        Matrix4 a = Matrix4.CreateTranslation(1, 2, 3);
+        Matrix4 b = Matrix4.CreateScale(2, 2, 2);
+        Matrix4 c = negateTranslationScaling(a, b);
+
+
         this.cameraToScreen = cameraToScreen;
         world.Name = "world";
 
@@ -29,8 +32,8 @@ public class SceneGraph {
 
         //local transfroms of mashes
         List<Matrix4> matrices = new List<Matrix4>() {
-            Matrix4.CreateTranslation(new Vector3(0, 0, 0)) * Matrix4.CreateScale(20, 1, 20),
-            Matrix4.CreateTranslation(new Vector3(0, 0, 0)) * Matrix4.CreateScale(20, 20, 20)
+            Matrix4.CreateScale(20, 1, 20),
+            Matrix4.CreateScale(20, 20, 20)
         };
 
         //Create Meshes
@@ -44,20 +47,37 @@ public class SceneGraph {
         nodeToTexture[floor] = "willempie"; 
     
         Node sphereGroup = new();
-        sphereGroup.Transform = OpenToAss(Matrix4.CreateTranslation(new Vector3(0, 0.5f, 2)) * Matrix4.CreateScale(2, 2, 2));
+        sphereGroup.Name = "sphereGroup";
+        sphereGroup.Transform = OpenToAss(Matrix4.CreateScale(2, 2, 2) * Matrix4.CreateTranslation(new Vector3(0, 0.5f, 2)));
 
         Node sphere0 = createNode(1, "sphere0");
-        sphereGroup.Children.Add(sphere0);
         sphere0.Transform = OpenToAss(Matrix4.CreateScale(20, 20, 20));
         
-
         Node sphere1 = createNode(1, "sphere1");
-        sphereGroup.Children.Add(sphere1);
-        sphere1.Transform = OpenToAss(Matrix4.CreateTranslation(new Vector3(0, 0, 0)));
+        sphere1.Transform = OpenToAss(Matrix4.Identity);
+
+        Node tijdelijk = new Node();
+        Node father = new Node();
+        //Add sphere line
+        for(int i = 1; i < 10; i++) {
+            Node nextSphere = createNode(1, "nextSphere" + i);
+            Matrix4 localTransform = negateTranslationScaling(Matrix4.CreateScale(2), Matrix4.CreateTranslation(new Vector3(1, 1, 1)));
+            nextSphere.Transform = OpenToAss(localTransform);
+            tijdelijk.Children.Add(nextSphere);
+            tijdelijk = nextSphere;
+            
+            if(i == 1) {
+                father = nextSphere;
+            }
+        }
 
         //Add all nodes
+        sphereGroup.Children.Add(sphere0);
+        sphereGroup.Children.Add(sphere1);
+
+        world.Children.Add(father);
         world.Children.Add(floor);
-        world.Children.Add(sphereGroup);
+        //world.Children.Add(sphereGroup);
 
         //Texures
         textures.Add("wood", new Texture("../../../assets/wood.jpg"));
@@ -71,14 +91,14 @@ public class SceneGraph {
     public void Render(Node node, Matrix4 parentToWorld) {
         
         foreach(Node child in node.Children) {
-            Render(child, parentToWorld * AssToOpen(node.Transform));
+            Render(child, negateTranslationScaling(parentToWorld, AssToOpen(node.Transform)));
         }
 
         Shader shader = shaders["phong"];
 
         if(node.MeshIndices.Count > 0 ) {
-            Matrix4 objectToParent = AssToOpen(node.Transform) * meshes[node.MeshIndices[0]].localTransform;
-            Matrix4 objectToWorld = objectToParent * parentToWorld;
+            Matrix4 objectToParent = negateTranslationScaling(AssToOpen(node.Transform), meshes[node.MeshIndices[0]].localTransform);
+            Matrix4 objectToWorld = negateTranslationScaling(objectToParent, parentToWorld);
             Matrix4 objectToCamera = objectToWorld * Camera.GetWorldToCamera();
             Matrix4 objectToScreen = objectToCamera * cameraToScreen;
             
@@ -90,22 +110,21 @@ public class SceneGraph {
 
     }
 
-
     public static Matrix4 AssToOpen(Matrix4x4 m) {
         return new Matrix4(
-            m.A1, m.B1, m.C1, m.D1,
-            m.A2, m.B2, m.C2, m.D2,
-            m.A3, m.B3, m.C3, m.D3,
-            m.A4, m.B4, m.C4, m.D4
+            m.A1, m.A2, m.A3, m.A4,
+            m.B1, m.B2, m.B3, m.B4,
+            m.C1, m.C2, m.C3, m.C4,
+            m.D1, m.D2, m.D3, m.D4
         );
     }
 
     public static Matrix4x4 OpenToAss(Matrix4 m) {
         return new Matrix4x4(
-            m.Column0.X, m.Column0.Y, m.Column0.Z, m.Column0.W,
-            m.Column1.X, m.Column1.Y, m.Column1.Z, m.Column1.W,
-            m.Column2.X, m.Column2.Y, m.Column2.Z, m.Column2.W,
-            m.Column3.X, m.Column3.Y, m.Column3.Z, m.Column3.W
+            m.Column0.X, m.Column1.X, m.Column2.X, m.Column3.X,
+            m.Column0.Y, m.Column1.Y, m.Column2.Y, m.Column3.Y,
+            m.Column0.Z, m.Column1.Z, m.Column2.Z, m.Column3.Z,
+            m.Column0.W, m.Column1.W, m.Column2.W, m.Column3.W
         );
     }
 
@@ -115,18 +134,16 @@ public class SceneGraph {
         node.Name = name;
         return node;
     }
+
+    public Matrix4 negateTranslationScaling(Matrix4 a, Matrix4 b) {
+        Vector3 tA = a.ExtractTranslation();
+        Vector3 tB = b.ExtractTranslation();
+
+        Matrix4 result = a * b;
+        result.Column0 = new Vector4(result.Column0.X, result.Column0.Y, result.Column0.Z, tA.X + tB.X);
+        result.Column1 = new Vector4(result.Column1.X, result.Column1.Y, result.Column1.Z, tA.Y + tB.Y);
+        result.Column2 = new Vector4(result.Column2.X, result.Column2.Y, result.Column2.Z, tA.Z + tB.Z);
+            
+        return result;
+    }
 }
-/*    public class BNode {
-        public Node Node = new Node();
-        public List<int> MeshIndices {
-            get { return Node.MeshIndices; }
-        }
-
-        public string Name { 
-            get { return Node.Name; } 
-            set { Node.Name = value; }
-        }
-
-        public List<BNode> Ch
-        public List<string> textures = new List<string>();
-    }*/
