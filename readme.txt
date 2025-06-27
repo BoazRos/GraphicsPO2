@@ -15,6 +15,8 @@ Minimum requirements implemented:
 Controls: WASD for movement and arrow keys for rotation
 [X] Model matrix: for each mesh, stored as part of the scene graph
 [X] Scene graph data structure: tree hierarchy, no limitation on breadth or depth or size
+You can see this demonstrated at all the spheres. 
+They are all identical in object space, but because they are all parent of the previous one, so you see the scale increase.
 [X] Rendering: recursive scene graph traversal, correct model matrix concatenation
 [X] Shading in fragment shader: diffuse, glossy, uniform variable for ambient light color
 [X] Point light: at least 1, position/color may be hardcoded
@@ -42,3 +44,4 @@ Left/Right arrows for panning the camera.
 Up/Down arrows for tilting the camera.
 Q/E for rolling the camera.
 R to reset the camera roll.
+
