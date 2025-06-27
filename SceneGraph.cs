@@ -16,11 +16,6 @@ public class SceneGraph {
 
     public SceneGraph(Matrix4 cameraToScreen) {
 
-        Matrix4 a = Matrix4.CreateTranslation(1, 2, 3);
-        Matrix4 b = Matrix4.CreateScale(2, 2, 2);
-        Matrix4 c = negateTranslationScaling(a, b);
-
-
         this.cameraToScreen = cameraToScreen;
         world.Name = "world";
 
