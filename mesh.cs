@@ -98,11 +98,17 @@ namespace Template
             Random r = new Random();
             int rangeX = 200;
             int rangeY = 50;
+            int largeX = 500;
+            int largeY = 350;
             int halfRange = rangeX / 2;
-            int lightIntensity = 150;
+            int largeHalfRange = largeX / 2;
+            int lightIntensity = 250;
+            int largeLightIntensity = 3000;
+
+            bool disco = false;
 
             //Light Points
-            if (counter % 100 == 0)
+            if (counter % 100 == 0 && disco)
             {
                 lightList = new List<Light>();
                 lightList = new List<Light>
@@ -140,10 +146,38 @@ namespace Template
                     new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
                     new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
                     new Light(new Vector3(halfRange - r.Next(rangeX), r.Next(rangeY), halfRange - r.Next(rangeX)), new Vector3(r.Next(lightIntensity), r.Next(lightIntensity), r.Next(lightIntensity))),
+
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                    new Light(new Vector3(r.Next(largeHalfRange), r.Next(largeY), r.Next(100 + largeX)), new Vector3(r.Next(largeLightIntensity), r.Next(largeLightIntensity), r.Next(largeLightIntensity))),
+                };
+            }
+            else if (!disco)
+            {
+                lightList = new List<Light>
+                {
                     //new Light(new Vector3(4f, 4f, 0f), new Vector3(50f, 0f, 0f)),
                     //new Light(new Vector3(-2f, 4f, 3.4f), new Vector3(0f, 50f, 0f)),
                     //new Light(new Vector3(-2f, 4f, -3.4f), new Vector3(0f, 0f, 50f)),
-                    //new Light(new Vector3(0f, 10f, 0f), new Vector3(100f)),
+                    new Light(new Vector3(20f, 20f, 0f), new Vector3(100f)),
+                    new Light(new Vector3(-150f, 250f, 300f), new Vector3(10000f, 5000f, 0f)),
                 };
             }
             counter++;

@@ -33,7 +33,13 @@ Bonus features implemented:
 [ ] HDR glow: HDR render target, blur in HDR, tone-mapping
 [ ] Depth of field: blur size based on distance from camera, some artifacts allowed
 [ ] Ambient occlusion: darker in tight corners, implemented as screen-space post process
-[ ] ...
+[x] Disco mode? Ofcourse. Toggle the Boolean "disco" in mesh.cs
 
 Notes:
-...
+Controls for camera:
+WASD for moving in the forward and right directions.
+Shift/Space for moving in the up direction.
+Left/Right arrows for panning the camera.
+Up/Down arrows for tilting the camera.
+Q/E for rolling the camera.
+R to reset the camera roll.
